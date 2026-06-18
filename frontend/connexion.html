@@ -1,0 +1,270 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  </head>
+  <body class="bg-gray-50">
+
+     <header class="bg-white">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between p-6">
+            <div class="text-2xl font-bold text-blue-500">AZURE+</div>
+            
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-[#0079C1] font-medium border-b-2 border-transparent hover:border-[#0079C1] pb-1 transition">Particuliers</a>
+                <a href="#" class="text-gray-700 hover:text-[#0079C1] font-medium border-b-2 border-transparent hover:border-[#0079C1] pb-1 transition">Professionnels</a>
+                <a href="#" class="text-gray-700 hover:text-[#0079C1] font-medium border-b-2 border-transparent hover:border-[#0079C1] pb-1 transition">Azure Congo</a>
+            </div>
+
+            <!-- Liens de droite -->
+            <div class="flex items-center space-x-6">
+                <a href="assistance.html" class="text-gray-600 hover:text-[#0079C1] text-sm flex items-center">
+                    <i class="fas fa-headset mr-1"></i>
+                    Assistance
+                </a>
+                <a href="connexion.html" class="text-gray-600 hover:text-[#0079C1] text-sm flex items-center">
+                    <i class="fas fa-user-circle mr-1"></i>
+                     Connexion
+                </a>
+                <script src="https://elfsightcdn.com/platform.js" async></script>
+                <div class="elfsight-app-7ab984f4-1ddb-4f7e-b88b-7ac440d95c9b" data-elfsight-app-lazy></div>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Conteneur principal avec image de fond à gauche -->
+    <div class="min-h-screen flex">
+      
+      <!-- Partie gauche avec image de fond (3/5de l'écran) -->
+      <div class="hidden lg:block lg:w-3/5 relative bg-cover bg-center" style="background-image: url('espace.jpg');">
+        <!-- Overlay bleu transparent -->
+             <div class="absolute inset-0 bg-opacity-70"></div>
+        
+        <!-- Contenu texte sur l'image -->
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-white p-12">
+          <div class="max-w-md">
+            <!-- Logo -->
+            
+            <!-- Titre accrocheur -->
+           
+            
+            <!-- Description -->
+            
+            
+            <!-- Témoignage / Statistiques -->
+            
+            
+            <!-- Petit message -->
+            
+          </div>
+        </div>
+      </div>
+      
+      <!-- Partie droite avec formulaire de connexion (60% de l'écran) -->
+      <div class="w-full lg:w-3/5 flex items-center justify-center p-6 bg-white">
+        <div class="max-w-md w-full">
+          
+          <!-- Logo visible sur mobile (caché sur grand écran) -->
+          <div class="text-center lg:hidden mb-8">
+            <div class="text-3xl font-bold text-blue-600">AZURE+</div>
+            <p class="text-gray-500 mt-2">Espace client sécurisé</p>
+          </div>
+          
+          <!-- Titre de la section -->
+          <h2 class="text-2xl font-bold text-gray-800 mb-2">Bienvenue, choisissez votre Espace client</h2>
+          <p class="text-gray-500 text-sm mb-8">Connectez-vous pour gérer vos contrats et assurances</p>
+          
+          <!-- Onglets Particulier / Professionnel -->
+          <div class="flex border-b border-gray-200 mb-8">
+            <button id="tab-particulier" class="tab-button active py-3 px-6 font-semibold text-blue-600 border-b-2 border-blue-600 transition" onclick="switchTab('particulier')">
+              Particulier
+            </button>
+            <button id="tab-professionnel" class="tab-button py-3 px-6 font-semibold text-gray-500 hover:text-gray-700 transition" onclick="switchTab('professionnel')">
+              Professionnel
+            </button>
+          </div>
+          
+          <!-- Formulaire Particulier (actif par défaut) -->
+          <div id="form-particulier" class="space-y-6">
+            <!-- Description des assurances pour Particulier -->
+            <div class="bg-blue-50 p-4 rounded-lg mb-6">
+              <p class="text-sm text-blue-800">
+                <i class="fa-solid fa-circle-info mr-2"></i>
+                Mes assurances auto, habitation, santé, retraite, prévoyance, vie, complémentaire santé
+              </p>
+            </div>
+            
+            <!-- Champ Email -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Mon adresse email</label>
+              <div class="relative">
+                <i class="fa-solid fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="email" placeholder="exemple@gmail.com" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+              </div>
+            </div>
+            
+            <!-- Champ Mot de passe -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Mon mot de passe</label>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="password" placeholder="••••••••" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+              </div>
+            </div>
+            
+            <!-- Mot de passe oublié -->
+            <div class="text-right">
+              <a href="#" class="text-sm text-blue-600 hover:text-blue-800 hover:underline">
+                Mot de passe oublié ?
+              </a>
+            </div>
+            
+            <!-- Bouton Connexion -->
+            <button class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold text-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center">
+              <i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>
+              JE ME CONNECTE
+            </button>
+            
+            <!-- Lien d'aide -->
+            
+          </div>
+          
+          <!-- Formulaire Professionnel (caché par défaut) -->
+          <div id="form-professionnel" class="space-y-6 hidden">
+            <!-- Description pour Professionnel -->
+            <div class="bg-indigo-50 p-4 rounded-lg mb-6">
+              <p class="text-sm text-indigo-800">
+                <i class="fa-solid fa-briefcase mr-2"></i>
+                Mes assurances professionnelles, multirisque pro, responsabilité civile, flotte auto, prévoyance dirigeants
+              </p>
+            </div>
+            
+            <!-- Identifiant professionnel -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Identifiant entreprise</label>
+              <div class="relative">
+                <i class="fa-solid fa-building absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="text" placeholder="Numéro SIRET ou identifiant" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+              </div>
+            </div>
+            
+            <!-- Email professionnel -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">E-mail professionnel</label>
+              <div class="relative">
+                <i class="fa-solid fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="email" placeholder="contact@entreprise.fr" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+              </div>
+            </div>
+            
+            <!-- Mot de passe -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Mot de passe</label>
+              <div class="relative">
+                <i class="fa-solid fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="password" placeholder="••••••••" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+              </div>
+            </div>
+            
+            <!-- Identifiant oublié et mot de passe oublié -->
+            <div class="flex justify-between text-sm">
+              <a href="#" class="text-indigo-600 hover:text-indigo-800 hover:underline">
+                Identifiant oublié ?
+              </a>
+              <a href="#" class="text-indigo-600 hover:text-indigo-800 hover:underline">
+                Mot de passe oublié ?
+              </a>
+            </div>
+            
+            <!-- Bouton Connexion -->
+            <button class="w-full bg-indigo-600 text-white py-3 rounded-lg font-bold text-lg hover:bg-indigo-700 transition shadow-lg flex items-center justify-center">
+              <i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>
+              JE ME CONNECTE (PRO)
+            </button>
+            
+            <!-- Support professionnel -->
+            
+          </div>
+          
+          <!-- Lien création de compte -->
+          <div class="mt-8 text-center border-t border-gray-200 pt-6">
+            <p class="text-gray-600">
+              Vous n'avez pas encore d'espace client ?
+              <a href="inscription.html" class="text-blue-600 font-semibold hover:underline">Créer un compte</a>
+            </p>
+          </div>
+          
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- PIED DE PAGE - VERSION COMPACTE -->
+<footer class="bg-gray-900 text-gray-300 py-12 mt-24">
+  <div class="max-w-7xl mx-auto px-4">
+    
+    <!-- 3 colonnes principales -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      
+      <!-- Colonne 1 : Logo et réseaux -->
+      <div>
+        <div class="text-2xl font-bold text-white mb-3">AZURE+</div>
+        <p class="text-sm mb-4">Votre assurance de confiance en RC</p>
+        <div class="flex space-x-3">
+          <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      
+      <!-- Colonne 2 : Contact rapide -->
+      <div>
+        <h3 class="text-white font-semibold mb-3">Contactez-nous</h3>
+        <ul class="space-y-2 text-sm">
+          <li><i class="fa-solid fa-phone text-blue-400 w-5"></i> +242 06 928 12 66</li>
+          <li><i class="fa-solid fa-envelope text-blue-400 w-5"></i> contact@azureplus.cg</li>
+          <li><i class="fa-solid fa-location-dot text-blue-400 w-5"></i> Brazzaville, Congo</li>
+        </ul>
+      </div>
+      
+      <!-- Colonne 3 : Newsletter -->
+      <div>
+        <h3 class="text-white font-semibold mb-3">Restez informé</h3>
+        <p class="text-sm mb-3">Recevez nos offres et actualités</p>
+        <form class="flex">
+          <input type="email" placeholder="Votre email" class="bg-gray-800 text-white px-3 py-2 rounded-l-lg w-full focus:outline-none focus:ring-1 focus:ring-blue-500">
+          <button class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+      
+    </div>
+    
+    <!-- Liens rapides -->
+    <div class="flex flex-wrap justify-center gap-4 text-sm border-t border-gray-800 pt-6">
+      <a href="#" class="hover:text-white">Auto</a>
+      <span class="text-gray-700">•</span>
+      <a href="#" class="hover:text-white">Habitation</a>
+      <span class="text-gray-700">•</span>
+      <a href="#" class="hover:text-white">Santé</a>
+      <span class="text-gray-700">•</span>
+      <a href="#" class="hover:text-white">Pro</a>
+      <span class="text-gray-700">•</span>
+      <a href="#" class="hover:text-white">Retraite</a>
+      <span class="text-gray-700">•</span>
+      <a href="#" class="hover:text-white">Contact</a>
+      <span class="text-gray-700">•</span>
+      <a href="#" class="hover:text-white">Mentions légales</a>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="text-center text-xs text-gray-500 mt-4">
+      &copy; 2026 AZURE+ Assurance. Tous droits réservés.
+    </div>
+  </div>
+</footer>
+  </body>
+</html>

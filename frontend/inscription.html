@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription | Azure+ Assurances</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .toggle-active {
+            background-color: #2563eb;
+            color: white;
+        }
+        .password-requirements {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+        .requirement-valid {
+            color: #10b981;
+        }
+        .requirement-invalid {
+            color: #ef4444;
+        }
+        .loading {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <header class="bg-white shadow-sm">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between p-6">
+            <div class="text-2xl font-bold text-blue-600">AZURE+</div>
+            
+            <div class="flex items-center space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium">Particuliers</a>
+                <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Professionnels</a>
+                <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium">Azure Congo</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <a href="assistance.html" class="text-gray-600 hover:text-blue-600 text-sm">
+                    <i class="fas fa-headset mr-1"></i>Assistance
+                </a>
+                <a href="connexion.html" class="text-gray-600 hover:text-blue-600 text-sm">
+                    <i class="fas fa-user-circle mr-1"></i>Connexion
+                </a>
+                
+                <script src="https://elfsightcdn.com/platform.js" async></script>
+                <div class="elfsight-app-7ab984f4-1ddb-4f7e-b88b-7ac440d95c9b" data-elfsight-app-lazy></div>
+            </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-lg w-full max-w-2xl p-8">
+            <!-- Messages de notification -->
+            <div id="success-message" class="hidden' mb-4 p-4 bg-green-100 text-green-700 rounded-lg flex items-center">
+                <i class="fas fa-check-circle mr-2"></i>
+                <span id="success-text"></span>
+            </div>
+            
+            <div id="error-message" class="hidden' mb-4 p-4 bg-red-100 text-red-700 rounded-lg flex items-center">
+                <i class="fas fa-exclamation-circle mr-2"></i>
+                <span id="error-text"></span>
+            </div>
+
+            <!-- Bascule Particulier / Professionnel -->
+            <div class="flex border-b border-gray-200 pb-6 mb-6">
+                <div class="flex bg-gray-100 rounded-lg p-1 w-full max-w-xs mx-auto">
+                    <button id="btn-particulier" class="flex-1 py-2 px-4 rounded-lg text-sm font-medium transition toggle-active">Particulier</button>
+                    <button id="btn-professionnel" class="flex-1 py-2 px-4 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-800 transition">Professionnel</button>
+                </div>
+            </div>
+
+            <h1 class="text-2xl font-light text-gray-800 mb-6 border-b pb-3">
+                Créez votre espace personnel Azure+
+            </h1>
+
+            <!-- Formulaire Particulier -->
+            <form id="form-particulier" class="space-y-5" onsubmit="registerParticulier(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nom *</label>
+                        <input type="text" id="particulier-nom" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Prénom *</label>
+                        <input type="text" id="particulier-prenom" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Date de naissance *</label>
+                    <input type="date" id="particulier-date-naissance" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Profession</label>
+                    <input type="text" id="particulier-profession" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                    <input type="tel" id="particulier-telephone" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                    <input type="email" id="particulier-email" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Mot de passe *</label>
+                    <input type="password" id="particulier-password" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition"
+                           onkeyup="checkPasswordStrength(this.value, 'particulier-requirements')">
+                    <div id="particulier-requirements" class="password-requirements space-y-1 mt-2">
+                        <div id="particulier-length" class="text-gray-500"><i class="fas fa-circle mr-1 text-xs"></i> 8 caractères minimum</div>
+                        <div id="particulier-uppercase" class="text-gray-500"><i class="fas fa-circle mr-1 text-xs"></i> 1 majuscule</div>
+                        <div id="particulier-digit" class="text-gray-500"><i class="fas fa-circle mr-1 text-xs"></i> 1 chiffre</div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe *</label>
+                    <input type="password" id="particulier-confirm-password" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <button type="submit" 
+                        class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold text-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center">
+                    
+                     <i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>
+                    <span class="button-text">JE M'INSCRIS</span>
+                   
+                </button>
+            </form>
+
+            <!-- Formulaire Professionnel -->
+            <form id="form-professionnel" class="space-y-5 hidden" onsubmit="registerProfessionnel(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nom de l'entreprise *</label>
+                        <input type="text" id="professionnel-entreprise" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Numéro SIREN *</label>
+                        <input type="text" id="professionnel-siren" required maxlength="9" pattern="\d*"
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Adresse professionnelle *</label>
+                    <input type="text" id="professionnel-adresse" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nom du contact *</label>
+                        <input type="text" id="professionnel-contact-nom" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Prénom du contact *</label>
+                        <input type="text" id="professionnel-contact-prenom" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Poste dans l'entreprise *</label>
+                    <input type="text" id="professionnel-poste" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone professionnel</label>
+                    <input type="tel" id="professionnel-telephone"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email professionnel *</label>
+                    <input type="email" id="professionnel-email" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Mot de passe *</label>
+                    <input type="password" id="professionnel-password" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition"
+                           onkeyup="checkPasswordStrength(this.value, 'professionnel-requirements')">
+                    <div id="professionnel-requirements" class="password-requirements space-y-1 mt-2">
+                        <div id="professionnel-length" class="text-gray-500"><i class="fas fa-circle mr-1 text-xs"></i> 8 caractères minimum</div>
+                        <div id="professionnel-uppercase" class="text-gray-500"><i class="fas fa-circle mr-1 text-xs"></i> 1 majuscule</div>
+                        <div id="professionnel-digit" class="text-gray-500"><i class="fas fa-circle mr-1 text-xs"></i> 1 chiffre</div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe *</label>
+                    <input type="password" id="professionnel-confirm-password" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition">
+                </div>
+
+                <button type="submit" 
+                        class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold text-lg hover:bg-blue-700 transition shadow-lg flex items-center justify-center">
+                    <i class="fa-solid fa-user-plus mr-2"></i>
+                    <span class="button-text">JE M'INSCRIS</span>
+                    <i class="fas fa-spinner loading hidden ml-2"></i>
+                </button>
+            </form>
+
+            <p class="text-center text-sm text-gray-500 mt-6">
+                Déjà un compte ? <a href="connexion.html" class="text-blue-600 hover:underline">Connectez-vous</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
